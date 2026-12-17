@@ -1,5 +1,34 @@
 const root = document.documentElement;
 const body = document.body;
+
+// Chrome can restore a previous scroll offset when reopening or reloading a tab.
+// Ordinary visits start at the hero; section links and history navigation retain
+// their native behavior. Stop correcting as soon as the visitor interacts.
+(() => {
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (window.location.hash || navigation?.type === "back_forward") return;
+
+  const previousRestoration = window.history.scrollRestoration;
+  window.history.scrollRestoration = "manual";
+  const interactionEvents = ["pointerdown", "touchstart", "wheel", "keydown"];
+  let pending = true;
+  const finish = () => {
+    pending = false;
+    window.history.scrollRestoration = previousRestoration;
+    interactionEvents.forEach(type => window.removeEventListener(type, finish));
+    window.removeEventListener("hashchange", finish);
+  };
+  interactionEvents.forEach(type => window.addEventListener(type, finish, { passive: true }));
+  window.addEventListener("hashchange", finish, { once: true });
+  const showHero = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  showHero();
+  window.addEventListener("pageshow", event => {
+    if (!pending) return;
+    if (!event.persisted && !window.location.hash) showHero();
+    finish();
+  }, { once: true });
+})();
+
 const modeToggle = document.querySelector("[data-mode-toggle]");
 const menuToggle = document.querySelector("[data-menu-toggle]");
 const menuPanel = document.querySelector("[data-menu-panel]");

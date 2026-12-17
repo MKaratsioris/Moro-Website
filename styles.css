@@ -906,6 +906,8 @@ html[data-contrast="dark"] .language-options a:focus-visible {
 
 .hero {
   position: relative;
+  /* Keep the hero full-screen in Chrome versions without svh support. */
+  min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
   background: transparent;
@@ -976,7 +978,8 @@ html[data-contrast="dark"] .hero-video__wash {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 96svh;
+  max-height: 96vh;
+max-height: 96svh;
   object-fit: contain;
   transform-origin: 50% 78%;
   filter: grayscale(1) contrast(1.12) drop-shadow(0 22px 24px rgba(0, 0, 0, 0.22));
@@ -1460,7 +1463,8 @@ body.past-hero .site-nav .nav-fade-item {
 
 .content-section {
   position: relative;
-  min-height: 100svh;
+  min-height: 100vh;
+min-height: 100svh;
   padding: 9rem 6vw;
   border-top: 1px solid var(--soft);
   background: var(--bg);
@@ -2290,6 +2294,7 @@ body.past-hero .site-nav .nav-fade-item {
   grid-template-rows: auto minmax(0, 1fr);
   gap: 0.85rem;
   width: min(1760px, 100%);
+  height: min(92vh, 920px);
   height: min(92svh, 920px);
   padding-top: 0.75rem;
 }
@@ -2441,7 +2446,8 @@ body.past-hero .site-nav .nav-fade-item {
 
 .photo-lightbox img {
   width: min(1100px, calc(100vw - 12rem));
-  height: min(78svh, 720px);
+  height: min(78vh, 720px);
+height: min(78svh, 720px);
   border: 3px solid var(--accent);
   background: #000000;
   object-fit: contain;
@@ -2763,7 +2769,8 @@ body.past-hero .site-nav .nav-fade-item {
 
 @media (max-width: 920px) {
   .hero {
-    min-height: 100svh;
+    min-height: 100vh;
+min-height: 100svh;
   }
 
   .content-section {
@@ -3093,6 +3100,7 @@ body.past-hero .site-nav .nav-fade-item {
   }
 
   .performance-lightbox__frame {
+    height: 96vh;
     height: 96svh;
     padding-top: 0.4rem;
   }
@@ -3244,7 +3252,8 @@ body.past-hero .site-nav .nav-fade-item {
 
   .photo-lightbox img {
     width: calc(100vw - 2rem);
-    height: min(68svh, 620px);
+    height: min(68vh, 620px);
+height: min(68svh, 620px);
   }
 
   .photo-lightbox__nav {
@@ -3378,8 +3387,8 @@ body.hero-audio-hidden .hero-viewers, body.menu-open .hero-viewers { opacity: 0;
 .gallery-card--next { z-index: 1; opacity: .45; transform: translate(12%,-50%) rotateY(-45deg) scale(.78); }
 .gallery-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
 .photo-lightbox.is-open { grid-template-columns: minmax(0,1fr) 210px; gap: 1.5rem; padding: 5rem 6rem; }
-.photo-lightbox [data-photo-preview] { width: 100%; height: 76svh; border-radius: 14px; }
-.photo-thumbnails { height: 76svh; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: .75rem; }
+.photo-lightbox [data-photo-preview] { width: 100%; height: 76vh; height: 76svh; border-radius: 14px; }
+.photo-thumbnails { height: 76vh; height: 76svh; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: .75rem; }
 .photo-thumbnails::-webkit-scrollbar { display: none; }
 .photo-thumbnails button { border: 2px solid transparent; border-radius: 9px; padding: 0; background: #111; flex: 0 0 115px; overflow: hidden; cursor: pointer; }
 .photo-thumbnails button[aria-current="true"] { border-color: var(--accent); }
